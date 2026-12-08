@@ -99,6 +99,17 @@ const nextConfig: NextConfig = {
         source: "/londoncg/bel/nomina-gth/:path*",
         destination: "https://grupobel-nomina-gth.vercel.app/londoncg/bel/nomina-gth/:path*",
       },
+      // Estructura organizacional de Grupo BEL (organigrama con versiones).
+      // App Next.js con basePath /londoncg/grupobel/estructura, proyecto y base
+      // de datos propios (Supabase "grupobel"): el destino conserva la ruta.
+      {
+        source: "/londoncg/grupobel/estructura",
+        destination: "https://grupobel-estructura.vercel.app/londoncg/grupobel/estructura",
+      },
+      {
+        source: "/londoncg/grupobel/estructura/:path*",
+        destination: "https://grupobel-estructura.vercel.app/londoncg/grupobel/estructura/:path*",
+      },
     ];
   },
   async redirects() {
