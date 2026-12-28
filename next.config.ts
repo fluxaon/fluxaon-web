@@ -45,6 +45,16 @@ const nextConfig: NextConfig = {
         source: "/hivimar/skilltrack/:path*",
         destination: "https://skilltrack-lime.vercel.app/hivimar/skilltrack/:path*",
       },
+      // HIVITECH (ordenes del Centro de Servicios de HIVIMAR). App Vite con base
+      // /hivimar/hivitech: igual que SkillTrack, el destino conserva la ruta.
+      {
+        source: "/hivimar/hivitech",
+        destination: "https://hivitech.vercel.app/hivimar/hivitech",
+      },
+      {
+        source: "/hivimar/hivitech/:path*",
+        destination: "https://hivitech.vercel.app/hivimar/hivitech/:path*",
+      },
       // Demo de tablero gerencial financiero (empresa ficticia de gases industriales).
       // Pagina estatica autocontenida, proyecto aparte en Vercel.
       {
