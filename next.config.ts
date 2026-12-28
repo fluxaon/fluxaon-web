@@ -55,6 +55,16 @@ const nextConfig: NextConfig = {
         source: "/hivimar/hivitech/:path*",
         destination: "https://hivitech.vercel.app/hivimar/hivitech/:path*",
       },
+      // Tableros de HIVIMAR (director, supervisores, convenios y vendedores). Una sola
+      // pagina con login, sin datos: cada tablero se pide a Supabase despues de entrar.
+      {
+        source: "/hivimar/tableros",
+        destination: "/hivimar-tableros/index.html",
+      },
+      {
+        source: "/hivimar/tableros/:path*",
+        destination: "/hivimar-tableros/index.html",
+      },
       // Demo de tablero gerencial financiero (empresa ficticia de gases industriales).
       // Pagina estatica autocontenida, proyecto aparte en Vercel.
       {
