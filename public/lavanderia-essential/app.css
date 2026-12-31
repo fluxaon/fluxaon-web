@@ -102,7 +102,7 @@ header .crece{flex:none}header img{max-width:none}header #loc,header>span:nth-ch
 nav,nav:has(button){position:fixed;left:0;right:auto;top:172px;bottom:auto;width:256px;background:none;box-shadow:none;flex-direction:column;gap:4px;padding:0 14px;overflow:visible;z-index:21}
 nav button{flex:none;flex-direction:row;gap:14px;font-size:16px;color:#E4DAF5;border:0;border-radius:12px;padding:12px 14px}nav button:hover{background:rgba(255,255,255,.12)}
 nav button[aria-current=page]{background:#fff;color:var(--marca)}
-#ins{margin-left:256px}.ent #ins{margin:0}main{margin:0 0 0 256px;max-width:1240px;padding:34px 40px 60px}
+#ins{margin-left:256px}.ent #ins{margin:0}main{margin:0 0 0 256px;max-width:1560px;padding:34px 40px 60px}
 h1{font-size:32px}h2{font-size:19px}.blo{padding:22px;margin:18px 0}
 .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:34px 36px;background-size:auto,auto;background:url(tambor.svg) right 90px top -110px/460px no-repeat,var(--deg)}.hero:before{background:linear-gradient(90deg,#4B2E83 40%,rgba(75,46,131,.78))}
 .hero h1{font-size:36px}.cont{margin:0;grid-template-columns:repeat(3,128px);gap:14px}.cont button{padding:16px 18px;font-size:16px}.cont b{font-size:46px}
