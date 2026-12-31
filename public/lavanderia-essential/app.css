@@ -44,3 +44,27 @@ input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line
 .carg{padding:40px;text-align:center;color:var(--gris)}
 @media(min-width:640px){.hoja{border-radius:12px;margin:auto}#capa .velo{align-items:center}.cifras{grid-template-columns:repeat(4,1fr)}.cifras div,.cifras div:nth-child(odd){border-bottom:0;border-right:1px solid var(--linea)}.cifras div:last-child{border-right:0}}
 @media(max-width:480px){header{padding:10px 12px;gap:8px}header #loc,header button{font-size:14px;padding:7px 8px}}
+
+/* Identidad: morado del logo con blanco, y la ola de la lavadora */
+:root{--marca:#4B2E83;--deg:linear-gradient(#532F8F,#42276E)}
+h1,h2{color:var(--marca)}
+header{background:var(--deg)}header img{max-width:250px}
+.num{color:var(--marca)}
+.b.p{background:var(--marca)}.b.p:hover{background:#5C3A9E}
+.blo,.lis,.cifras{border-color:#E0DAEC;border-radius:10px}
+.pz.si{border-color:var(--marca)}.pz.si .mm button{border-color:#C9BBE4}
+.nota{border-radius:4px}.nota>div:first-child{background:var(--deg);color:#fff}.nota>div:first-child .num,.nota>div:first-child .men{color:#fff}
+.hoja .nota>div:first-child:last-child,.hoja .nota>div:first-child:has(table){background:#fff;color:inherit}
+nav{border:0;box-shadow:0 -1px 0 #E0DAEC;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1 1 0;min-width:0;padding:8px 2px 9px;font-size:11.5px;border-top:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{color:var(--marca);border-top-color:var(--marca)}
+.cifras div:last-child{background:var(--marca)}.cifras div:last-child .men{color:#E4DAF5}.cifras div:last-child b{color:#fff!important}
+.graf .l{background:var(--marca)}.graf .a{background:#A98FDB!important}.ley span:first-child i{background:var(--marca)!important}.ley span:last-child i{background:#A98FDB!important}
+.ptda{min-height:100vh;background:#fff}
+.cab{position:relative;background:var(--deg);color:#fff;text-align:center;padding:max(11vh,56px) 24px 96px}
+.cab .logo{display:block;width:100%;max-width:420px;margin:auto}.cab p{margin-top:12px;font-weight:500;letter-spacing:.42em;padding-left:.42em;font-size:15px}
+.ola{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px;fill:#fff}
+.ptda .ent{padding:14px 24px 40px}
+@media(max-width:480px){header img{max-width:200px}}
+@media(min-width:640px){.ola{height:90px}.cab{padding-bottom:130px}nav{justify-content:center}nav button{flex:0 1 120px;font-size:13px}}
