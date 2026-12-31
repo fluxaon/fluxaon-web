@@ -120,3 +120,4 @@ h1{font-size:32px}h2{font-size:19px}.blo{padding:22px;margin:18px 0}
 @media(min-width:960px) and (max-width:1240px){.busq{grid-template-columns:1fr}.cont{grid-template-columns:repeat(3,104px)}main{padding:28px 26px 60px}.hero{padding:28px}}
 @keyframes sube{10%{opacity:.7}70%{opacity:.35}100%{transform:translate(30px,-46vh);opacity:0}}
 @media(prefers-reduced-motion:reduce){.burb i{animation:none}}
+.sug button.en{background:var(--aguac)}.sug small{display:block;color:var(--gris);font-size:13px}.nuevo{border:1.5px solid var(--marca);border-radius:12px;background:#FAF8FD;padding:14px}
