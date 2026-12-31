@@ -7,8 +7,8 @@
  "start_url": "/lavanderia-essential",
  "scope": "/lavanderia-essential",
  "display": "standalone",
- "background_color": "#EDF3F7",
- "theme_color": "#14315C",
+ "background_color": "#F4F2F8",
+ "theme_color": "#4B2E83",
  "icons": [
   {
    "src": "/lavanderia-essential/icono-192.png",

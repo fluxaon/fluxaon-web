@@ -35,8 +35,8 @@ e.innerHTML='<div class="inst"><span class="crece">Tenla como app en este equipo
 $('#ii').onclick=async()=>{if(inst){inst.prompt();await inst.userChoice;inst=null;pInst()}else hoja('<h2>Instalar en iPhone</h2><ol style="margin:10px 0 16px 20px"><li>Abre esta página en Safari.</li><li>Toca el botón Compartir, abajo.</li><li>Elige «Agregar a inicio».</li><li>Toca «Agregar».</li></ol><button class="b p w" data-cierra>Entendido</button>')}}
 
 // ---------- entrar ----------
-const LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#14315C"/><circle cx="32" cy="34" r="18" fill="none" stroke="#fff" stroke-width="4"/><path d="M18 36q7-6 14 0t14 0" fill="none" stroke="#fff" stroke-width="4"/><circle cx="14" cy="12" r="2.5" fill="#fff"/></svg>';
-function entrar(msg){U=null;$('#raiz').innerHTML=`<form class="ent">${LOGO}<h1>Lavandería Essential</h1><p class="men">Órdenes, botellones y resultados</p>${msg?`<p class="err">${esc(msg)}</p>`:''}
+const LOGO='<img class="logo" src="/lavanderia-essential/logo-morado.svg" alt="Lavandería Essential">';
+function entrar(msg){U=null;$('#raiz').innerHTML=`<form class="ent"><h1>${LOGO}</h1><p class="men">Órdenes, botellones y resultados</p>${msg?`<p class="err">${esc(msg)}</p>`:''}
 <label for="u">Usuario</label><input id="u" autocomplete="username" autocapitalize="none" required><label for="k">Clave</label><input id="k" type="password" autocomplete="current-password" required><br><br><button class="b p w">Entrar</button><div id="ins"></div></form>`;pInst();
 $('form').onsubmit=e=>{e.preventDefault();ocupa($('form button'),async()=>{const u=llano($('#u').value.trim()).replace(/\s+/g,'.'),k=$('#k').value;let ok=0,er;
 for(const d of DOMS){const{error}=await SB.auth.signInWithPassword({email:u+d,password:k});if(!error){ok=1;break}er=error;if(!/invalid login/i.test(error.message))break}
@@ -53,7 +53,7 @@ async function todos(t,ord){let r=[],i=0;for(;;){const d=await q(SB.from(t).sele
 const act=k=>C[k].filter(x=>x.activo),nom=(k,id)=>C[k].find(x=>x.id==id)?.nombre||'';
 
 function marco(){const T=[['ordenes','Órdenes'],['agua','Botellones'],['clientes','Clientes']];if(adm())T.push(['gastos','Gastos'],['resultados','Resultados'],['ajustes','Ajustes']);
-$('#raiz').innerHTML=`<div id="ins"></div><header><b>Lavandería Essential</b>${U.local_id?`<span>${esc(nom('locales',U.local_id))}</span>`:`<select id="loc" aria-label="Local" style="width:auto">${act('locales').map(l=>`<option value="${l.id}" ${l.id===local?'selected':''}>${esc(l.nombre)}</option>`).join('')}</select>`}<button id="sal">Salir</button></header><main id="m"></main><nav>${T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')}</nav>`;
+$('#raiz').innerHTML=`<div id="ins"></div><header><span class="crece"><img src="/lavanderia-essential/logo.svg" alt="Lavandería Essential"></span>${U.local_id?`<span>${esc(nom('locales',U.local_id))}</span>`:`<select id="loc" aria-label="Local" style="width:auto">${act('locales').map(l=>`<option value="${l.id}" ${l.id===local?'selected':''}>${esc(l.nombre)}</option>`).join('')}</select>`}<button id="sal">Salir</button></header><main id="m"></main><nav>${T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')}</nav>`;
 if($('#loc'))$('#loc').onchange=e=>{local=e.target.value;try{localStorage.setItem('lav_local',local)}catch{}if(F&&tab==='nueva'){F.local_id=local;reprecio();pForm()}else ve(tab)};
 $('#sal').onclick=async()=>{await SB.auth.signOut({scope:'local'});entrar()};$$('nav button').forEach(b=>b.onclick=()=>ve(b.dataset.t));pInst();ve(tab)}
 async function ve(t){tab=t;$$('nav button').forEach(b=>b.toggleAttribute('aria-current',false));const k=t==='nueva'?'ordenes':t;$$('nav button').forEach(b=>{if(b.dataset.t===k)b.setAttribute('aria-current','page')});
