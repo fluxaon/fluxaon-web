@@ -1,0 +1,30 @@
+{
+ "name": "Lavandería Essential",
+ "short_name": "Lavandería",
+ "description": "Órdenes, botellones y resultados",
+ "lang": "es",
+ "id": "/lavanderia-essential",
+ "start_url": "/lavanderia-essential",
+ "scope": "/lavanderia-essential",
+ "display": "standalone",
+ "background_color": "#EDF3F7",
+ "theme_color": "#14315C",
+ "icons": [
+  {
+   "src": "/lavanderia-essential/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/lavanderia-essential/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/lavanderia-essential/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

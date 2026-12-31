@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
         source: "/essentialwater/:path*",
         destination: "https://essential-water-app.vercel.app/:path*",
       },
+      // Lavanderia Essential: ordenes, botellones y resultados de la lavanderia.
+      // Pagina estatica con login en public/lavanderia-essential, sin datos: todo se
+      // pide a Supabase (tablas lav_, con permisos propios) despues de entrar.
+      {
+        source: "/lavanderia-essential",
+        destination: "/lavanderia-essential/index.html",
+      },
       // Organigrama de HIVIMAR Industrial: mismo patron, proyecto aparte.
       // Las herramientas de cada cliente cuelgan de su propio prefijo, para que
       // luego quepan /hivimar/desempeno y /hivimar/descriptivos sin rehacer esto.
@@ -129,6 +136,24 @@ const nextConfig: NextConfig = {
       {
         source: "/londoncg/grupobel/estructura/:path*",
         destination: "https://grupobel-estructura.vercel.app/londoncg/grupobel/estructura/:path*",
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/lavanderia-essential/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "no-referrer" },
+          { key: "Cache-Control", value: "no-cache" },
+        ],
+      },
+      {
+        // Sin esto el celular no acepta la app en la ruta sin barra final.
+        source: "/lavanderia-essential/sw.js",
+        headers: [{ key: "Service-Worker-Allowed", value: "/lavanderia-essential" }],
       },
     ];
   },
